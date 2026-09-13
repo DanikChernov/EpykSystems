@@ -1296,15 +1296,16 @@ export const entities: Entity[] = [
   },
   {
     id: "read-only-cnc-monitoring-platform",
-    displayName: "Read-Only CNC Monitoring Platform",
-    aliases: ["CNC monitoring and controller integration"],
+    displayName: "Epyk Signal",
+    aliases: [
+      "Read-Only CNC Monitoring Platform",
+      "CNC monitoring and controller integration"
+    ],
     maturity: "active-development",
     engageable: false,
     summary:
       "Read-only FOCAS monitoring for CNC controllers with an operator station, manufacturing-order tracking, and a shop-floor TV wall — no write path to any machine.",
     solutions: ["secure-industrial-modernization", "edge-infrastructure"],
-    publicationBlocked:
-      "Written confirmation of work-product ownership, full reskin, and seeded captures are required before public screenshots can be used.",
     portfolio: {
       slug: "read-only-cnc-monitoring-platform",
       grouping: "Client Work and Operationally Informed Systems",
@@ -1318,11 +1319,134 @@ export const entities: Entity[] = [
       built:
         "FOCAS integration with verified controller model per machine, per-machine polling and visibility flags, and controller operator IDs mapped to platform operator records; machine cards showing machine ID, name and model, controller model, status, last heartbeat, time in current status, and time online or offline — heartbeat and status duration tracked separately so a stalled feed is distinguishable from a stopped machine; a 6×3 paginated TV wall as its own route for floor display; an operator station covering machine selection, sign-in, job selection, manufacturing-order start and completion, and production counts; manufacturing orders with target cycle time, planned quantity, tool-life design versus actual, and order chaining; abnormal tickets bound to machine, order, and operator with category; shift configuration with timezone so metrics bucket correctly; production counts where an administrative correction requires a reason code and an audit note.",
       currentStatus:
-        "Active development; served locally on the plant network with no cloud dependency. Public gallery blocked until ownership, reskin, and seeded-capture prerequisites are complete.",
+        "Active development; served locally on the plant network with no cloud dependency.",
+      publicEvidence:
+        "Screenshot gallery showing the Epyk Signal operator station, machine visibility, administrative views, and shop-floor monitoring interface.",
       futureRole:
         "Provides the clearest evidence path for secure industrial modernization and local-first machine visibility.",
       tags: ["Read-only CNC", "FOCAS", "Operator station", "TV wall"]
-    }
+    },
+    screenshots: [
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-11 203016.png",
+        alt: "Epyk Signal screenshot 1.",
+        caption: "Epyk Signal interface capture 1.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-11 203023.png",
+        alt: "Epyk Signal screenshot 2.",
+        caption: "Epyk Signal interface capture 2.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-11 203059.png",
+        alt: "Epyk Signal screenshot 3.",
+        caption: "Epyk Signal interface capture 3.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-11 203144.png",
+        alt: "Epyk Signal screenshot 4.",
+        caption: "Epyk Signal interface capture 4.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-11 203217.png",
+        alt: "Epyk Signal screenshot 5.",
+        caption: "Epyk Signal interface capture 5.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-11 203225.png",
+        alt: "Epyk Signal screenshot 6.",
+        caption: "Epyk Signal interface capture 6.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-11 203234.png",
+        alt: "Epyk Signal screenshot 7.",
+        caption: "Epyk Signal interface capture 7.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-12 070908.png",
+        alt: "Epyk Signal screenshot 9.",
+        caption: "Epyk Signal interface capture 9.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-12 070911.png",
+        alt: "Epyk Signal screenshot 10.",
+        caption: "Epyk Signal interface capture 10.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-12 070914.png",
+        alt: "Epyk Signal screenshot 11.",
+        caption: "Epyk Signal interface capture 11.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-12 070917.png",
+        alt: "Epyk Signal screenshot 12.",
+        caption: "Epyk Signal interface capture 12.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-12 070924.png",
+        alt: "Epyk Signal screenshot 13.",
+        caption: "Epyk Signal interface capture 13.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-12 070932.png",
+        alt: "Epyk Signal screenshot 14.",
+        caption: "Epyk Signal interface capture 14.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-12 070936.png",
+        alt: "Epyk Signal screenshot 15.",
+        caption: "Epyk Signal interface capture 15.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-12 070939.png",
+        alt: "Epyk Signal screenshot 16.",
+        caption: "Epyk Signal interface capture 16.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-12 070941.png",
+        alt: "Epyk Signal screenshot 17.",
+        caption: "Epyk Signal interface capture 17.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/Epyk Signal/Screenshot 2026-09-12 070944.png",
+        alt: "Epyk Signal screenshot 18.",
+        caption: "Epyk Signal interface capture 18.",
+        width: 1920,
+        height: 1080
+      }
+    ]
   },
   {
     id: "epyk-1",
