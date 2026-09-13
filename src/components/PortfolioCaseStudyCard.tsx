@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ImageOff,
+  Maximize2,
   X
 } from "lucide-react";
 import {
@@ -53,6 +54,7 @@ export function PortfolioCaseStudyCard({
 }: PortfolioCaseStudyCardProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isCardActive, setIsCardActive] = useState(false);
+  const [isImageExpanded, setIsImageExpanded] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const dialogId = useId();
   const titleId = useId();
@@ -60,11 +62,25 @@ export function PortfolioCaseStudyCard({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
+  const enlargeButtonRef = useRef<HTMLButtonElement>(null);
+  const expandedDialogRef = useRef<HTMLDivElement>(null);
+  const expandedCloseButtonRef = useRef<HTMLButtonElement>(null);
+  const expandedImageViewportRef = useRef<HTMLDivElement>(null);
 
   const count = screenshots.length;
   const hasScreenshots = count > 0;
   const activeIndex = hasScreenshots ? Math.min(currentIndex, count - 1) : 0;
   const activeScreenshot = screenshots[activeIndex];
+  const expandedImageWidth = activeScreenshot?.width ?? 1600;
+  const expandedImageHeight = activeScreenshot?.height ?? 900;
+  const expandedImageScale = 0.75;
+  const expandedCanvasWidth = Math.round(
+    expandedImageWidth * expandedImageScale
+  );
+  const expandedCanvasHeight = Math.round(
+    expandedImageHeight * expandedImageScale
+  );
+  const expandedZoomPercent = Math.round(expandedImageScale * 100);
   const isPortraitGallery =
     hasScreenshots &&
     screenshots.filter(
@@ -90,7 +106,21 @@ export function PortfolioCaseStudyCard({
     setCurrentIndex((index) => (index + 1) % count);
   }, [count]);
 
+  const openExpandedImage = useCallback(() => {
+    if (!hasScreenshots) {
+      return;
+    }
+
+    setIsImageExpanded(true);
+  }, [hasScreenshots]);
+
+  const closeExpandedImage = useCallback(() => {
+    setIsImageExpanded(false);
+    window.requestAnimationFrame(() => enlargeButtonRef.current?.focus());
+  }, []);
+
   const closeModal = useCallback(() => {
+    setIsImageExpanded(false);
     setIsOpen(false);
     window.requestAnimationFrame(() => triggerRef.current?.focus());
   }, []);
@@ -116,26 +146,39 @@ export function PortfolioCaseStudyCard({
     const previousOverflow = document.body.style.overflow;
 
     document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
+    if (!isImageExpanded) {
+      closeButtonRef.current?.focus();
+    }
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        event.preventDefault();
+
+        if (isImageExpanded) {
+          closeExpandedImage();
+          return;
+        }
+
         closeModal();
+        return;
       }
 
       if (event.key === "ArrowLeft") {
+        event.preventDefault();
         showPrevious();
       }
 
       if (event.key === "ArrowRight") {
+        event.preventDefault();
         showNext();
       }
 
       if (event.key === "Tab") {
+        const focusRoot = isImageExpanded
+          ? expandedDialogRef.current
+          : dialogRef.current;
         const focusableElements = Array.from(
-          dialogRef.current?.querySelectorAll<HTMLElement>(
-            focusableSelector
-          ) ?? []
+          focusRoot?.querySelectorAll<HTMLElement>(focusableSelector) ?? []
         );
         const firstElement = focusableElements[0];
         const lastElement = focusableElements[focusableElements.length - 1];
@@ -162,7 +205,30 @@ export function PortfolioCaseStudyCard({
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [closeModal, isOpen, showNext, showPrevious]);
+  }, [
+    closeExpandedImage,
+    closeModal,
+    isImageExpanded,
+    isOpen,
+    showNext,
+    showPrevious
+  ]);
+
+  useEffect(() => {
+    if (!isImageExpanded) {
+      return;
+    }
+
+    expandedCloseButtonRef.current?.focus();
+  }, [isImageExpanded]);
+
+  useEffect(() => {
+    if (!isImageExpanded) {
+      return;
+    }
+
+    expandedImageViewportRef.current?.scrollTo({ left: 0, top: 0 });
+  }, [activeIndex, isImageExpanded]);
 
   return (
     <article className="h-full min-w-0 break-words">
@@ -211,6 +277,30 @@ export function PortfolioCaseStudyCard({
                   )}
                 />
               ))}
+            </div>
+          ) : null}
+          {count > 1 ? (
+            <div className="absolute bottom-3 right-3 z-20 flex gap-2">
+              <button
+                type="button"
+                onClick={showPrevious}
+                onFocus={() => setIsCardActive(true)}
+                onBlur={() => setIsCardActive(false)}
+                className="epyk-icon-button flex size-9 items-center justify-center border border-white/10 text-[#DDE3EA] transition hover:border-[#1D6FFF]/35 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6FFF]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030405]"
+                aria-label={`Scroll ${title} preview to previous screenshot`}
+              >
+                <ChevronLeft aria-hidden size={19} strokeWidth={1.8} />
+              </button>
+              <button
+                type="button"
+                onClick={showNext}
+                onFocus={() => setIsCardActive(true)}
+                onBlur={() => setIsCardActive(false)}
+                className="epyk-icon-button flex size-9 items-center justify-center border border-white/10 text-[#DDE3EA] transition hover:border-[#1D6FFF]/35 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6FFF]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030405]"
+                aria-label={`Scroll ${title} preview to next screenshot`}
+              >
+                <ChevronRight aria-hidden size={19} strokeWidth={1.8} />
+              </button>
             </div>
           ) : null}
         </div>
@@ -305,7 +395,7 @@ export function PortfolioCaseStudyCard({
                       <button
                         type="button"
                         onClick={showPrevious}
-                        className="epyk-icon-button absolute left-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border border-white/10 text-[#DDE3EA] transition hover:border-[#1D6FFF]/35 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6FFF]/70"
+                        className="absolute left-3 top-1/2 z-30 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/15 bg-[#030405]/88 text-[#DDE3EA] shadow-[0_18px_50px_rgba(0,0,0,0.48)] backdrop-blur transition hover:border-[#1D6FFF]/45 hover:bg-[#07111F]/92 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6FFF]/70"
                         aria-label="Previous screenshot"
                       >
                         <ChevronLeft aria-hidden size={22} strokeWidth={1.8} />
@@ -313,12 +403,24 @@ export function PortfolioCaseStudyCard({
                       <button
                         type="button"
                         onClick={showNext}
-                        className="epyk-icon-button absolute right-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center border border-white/10 text-[#DDE3EA] transition hover:border-[#1D6FFF]/35 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6FFF]/70"
+                        className="absolute right-3 top-1/2 z-30 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/15 bg-[#030405]/88 text-[#DDE3EA] shadow-[0_18px_50px_rgba(0,0,0,0.48)] backdrop-blur transition hover:border-[#1D6FFF]/45 hover:bg-[#07111F]/92 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6FFF]/70"
                         aria-label="Next screenshot"
                       >
                         <ChevronRight aria-hidden size={22} strokeWidth={1.8} />
                       </button>
                     </>
+                  ) : null}
+
+                  {activeScreenshot ? (
+                    <button
+                      ref={enlargeButtonRef}
+                      type="button"
+                      onClick={openExpandedImage}
+                      className="absolute right-3 top-3 z-30 flex size-9 cursor-pointer items-center justify-center border border-white/15 bg-[#030405]/88 text-[#DDE3EA] shadow-[0_18px_50px_rgba(0,0,0,0.42)] backdrop-blur transition hover:border-[#1D6FFF]/45 hover:bg-[#07111F]/92 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6FFF]/70 sm:size-10"
+                      aria-label={`Enlarge ${title} screenshot`}
+                    >
+                      <Maximize2 aria-hidden size={16} strokeWidth={1.8} />
+                    </button>
                   ) : null}
                 </div>
 
@@ -359,6 +461,104 @@ export function PortfolioCaseStudyCard({
                 {modalDetails}
               </div>
             </div>
+
+            {isImageExpanded && activeScreenshot ? (
+              <div
+                ref={expandedDialogRef}
+                role="dialog"
+                aria-modal="true"
+                aria-label={`${title} enlarged screenshot`}
+                className="fixed inset-0 z-[10050] flex h-[100dvh] flex-col bg-[#030405]/96 p-3 backdrop-blur-md sm:p-6"
+                onPointerDown={(event) => {
+                  if (event.target === event.currentTarget) {
+                    closeExpandedImage();
+                  }
+                }}
+              >
+                <div className="mb-3 flex shrink-0 items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8C96A3]">
+                      Expanded screenshot · {expandedZoomPercent}%
+                    </p>
+                    <p className="mt-1 break-words text-sm font-semibold text-[#F4F7FA]">
+                      {title}
+                      {count > 1 ? ` · ${activeIndex + 1} of ${count}` : ""}
+                    </p>
+                  </div>
+                  <button
+                    ref={expandedCloseButtonRef}
+                    type="button"
+                    onClick={closeExpandedImage}
+                    className="epyk-icon-button flex size-10 shrink-0 items-center justify-center border border-white/15 bg-[#030405]/82 text-[#DDE3EA] shadow-[0_18px_50px_rgba(0,0,0,0.42)] backdrop-blur transition hover:border-[#1D6FFF]/45 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6FFF]/70"
+                    aria-label="Close enlarged screenshot"
+                  >
+                    <X aria-hidden size={19} strokeWidth={1.8} />
+                  </button>
+                </div>
+
+                <div className="relative min-h-0 flex-1 overflow-hidden rounded-sm border border-white/10 bg-[#030405] shadow-[0_32px_120px_rgba(0,0,0,0.55)]">
+                  <div
+                    ref={expandedImageViewportRef}
+                    className="h-full overflow-auto overscroll-contain"
+                  >
+                    <div className="min-h-full min-w-full p-4 sm:p-6">
+                      <div
+                        className="relative"
+                        style={{
+                          width: `${expandedCanvasWidth}px`,
+                          height: `${expandedCanvasHeight}px`
+                        }}
+                      >
+                        <Image
+                          key={activeScreenshot.src}
+                          src={activeScreenshot.src}
+                          alt={activeScreenshot.alt || `${title} screenshot`}
+                          width={expandedImageWidth}
+                          height={expandedImageHeight}
+                          sizes="200vw"
+                          loading="lazy"
+                          className="block h-auto max-w-none"
+                          style={{
+                            width: `${expandedImageWidth}px`,
+                            transform: `scale(${expandedImageScale})`,
+                            transformOrigin: "top left"
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {count > 1 ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={showPrevious}
+                        className="absolute left-3 top-1/2 z-30 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/15 bg-[#030405]/88 text-[#DDE3EA] shadow-[0_18px_50px_rgba(0,0,0,0.48)] backdrop-blur transition hover:border-[#1D6FFF]/45 hover:bg-[#07111F]/92 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6FFF]/70"
+                        aria-label="Previous enlarged screenshot"
+                      >
+                        <ChevronLeft aria-hidden size={23} strokeWidth={1.8} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={showNext}
+                        className="absolute right-3 top-1/2 z-30 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center border border-white/15 bg-[#030405]/88 text-[#DDE3EA] shadow-[0_18px_50px_rgba(0,0,0,0.48)] backdrop-blur transition hover:border-[#1D6FFF]/45 hover:bg-[#07111F]/92 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6FFF]/70"
+                        aria-label="Next enlarged screenshot"
+                      >
+                        <ChevronRight
+                          aria-hidden
+                          size={23}
+                          strokeWidth={1.8}
+                        />
+                      </button>
+                    </>
+                  ) : null}
+                </div>
+
+                <p className="mt-3 max-h-24 shrink-0 overflow-y-auto border border-white/10 bg-[#07090D]/82 px-4 py-3 text-xs leading-5 text-[#A7B0BE]">
+                  {activeScreenshot.caption}
+                </p>
+              </div>
+            ) : null}
           </section>
         </div>
       ) : null}

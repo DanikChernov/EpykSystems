@@ -24,43 +24,11 @@ export const metadata: Metadata = createPageMetadata({
   path: "/"
 });
 
-const currentCapabilities = [
-  {
-    title: "Operational Software",
-    href: "/solutions/operational-software",
-    description:
-      "Workflow tools, approval paths, production records, reporting, permissions, and audit-aware systems shaped around the way the work actually moves."
-  },
-  {
-    title: "Inventory and Material Control",
-    href: "/solutions/inventory-and-material-control",
-    description:
-      "Material requests, approvals, locations, reorder signals, lot history, traceability, and job-linked movement without forcing a broad platform replacement."
-  },
-  {
-    title: "Private AI",
-    href: "/solutions/private-ai",
-    description:
-      "Local model serving, data boundaries, controlled AI workflows, and optional cloud connections where they are useful."
-  },
-  {
-    title: "Edge Infrastructure",
-    href: "/solutions/edge-infrastructure",
-    description:
-      "Owner-controlled compute, storage, networking, backup and recovery, and observability for private operational systems."
-  },
-  {
-    title: "Secure Industrial Modernization",
-    href: "/solutions/secure-industrial-modernization",
-    description:
-      "Secure machine connectivity, read-only monitoring, integration planning, and staged modernization that respects existing systems and operating constraints."
-  },
-  {
-    title: "Epyk Perception",
-    href: "/solutions/perception",
-    description:
-      "Local detection, tracking, events, and evidence capture for assets, objects, and workflow signals, with privacy boundaries and human judgment kept explicit."
-  }
+const currentCapabilityCategories = [
+  "Operational Software",
+  "Inventory and Material Control",
+  "Private AI and Edge Infrastructure",
+  "Industrial Modernization and Perception"
 ] as const;
 
 export default function Home() {
@@ -130,25 +98,16 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {currentCapabilities.map((capability) => (
-            <Link
-              key={capability.title}
-              href={capability.href}
-              className="group flex h-full min-h-56 flex-col border border-white/10 bg-white/[0.03] p-6 shadow-[0_24px_90px_rgba(0,0,0,0.26)] [clip-path:polygon(0_0,calc(100%-18px)_0,100%_18px,100%_100%,0_100%)] transition duration-300 hover:-translate-y-0.5 hover:border-[#1D6FFF]/35 hover:shadow-[0_28px_110px_rgba(29,111,255,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D6FFF]/70"
-              aria-label={`Explore ${capability.title}`}
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {currentCapabilityCategories.map((category) => (
+            <div
+              key={category}
+              className="border border-white/10 bg-white/[0.03] px-4 py-4 shadow-[0_18px_70px_rgba(0,0,0,0.22)] [clip-path:polygon(0_0,calc(100%-14px)_0,100%_14px,100%_100%,0_100%)]"
             >
-              <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-[#1D6FFF]">
-                {capability.title}
-              </h3>
-              <p className="mt-4 text-sm leading-6 text-[#A7B0BE]">
-                {capability.description}
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#DDE3EA] sm:text-sm">
+                {category}
               </p>
-              <span className="mt-auto inline-flex items-center pt-6 text-sm font-semibold text-[#DDE3EA] transition group-hover:text-[#1D6FFF]">
-                Explore
-                <ArrowRight aria-hidden size={15} className="ml-2" />
-              </span>
-            </Link>
+            </div>
           ))}
         </div>
 
