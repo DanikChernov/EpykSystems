@@ -1234,7 +1234,7 @@ export const entities: Entity[] = [
       currentStatus:
         "Active development; an internal operational prototype. The live Universe and Mission Control interfaces passed a browser smoke test against the private local deployment. The extracted release includes a separate synthetic-data demonstration; live installation remains deployment-specific.",
       publicEvidence:
-        "A verified screenshot from the actual Universe interface using explicitly synthetic demonstration telemetry. Private source and live infrastructure are not publicly exposed; demonstrations and repository access can be requested.",
+        "Five verified screenshots from the actual Universe interface show the overview, isolated private layer, device inspector, connection details, and top-down topology using explicitly synthetic demonstration telemetry. Private source and live infrastructure are not publicly exposed; demonstrations and repository access can be requested.",
       futureRole:
         "Provides a visual infrastructure observability and diagnosis layer for Epyk Edge and operational modernization engagements.",
       tags: ["3D observability", "Epyk Atlas", "Network topology", "Read-only telemetry"]
@@ -1245,6 +1245,34 @@ export const entities: Entity[] = [
         alt: "Epyk Universe three-dimensional interface showing an illustrative synthetic network topology.",
         caption:
           "Universe v2: actual rendered interface with fictional devices and synthetic telemetry, not a live customer or private network.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/epyk-universe/02-single-layer.png",
+        alt: "Epyk Universe with only the blue private network layer visible.",
+        caption: "Single-layer view: isolates the private network and its device-to-device connections from the Epyk and public internet layers.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/epyk-universe/03-device-node.png",
+        alt: "Close-up of the fictional Compute Core device with the device inspector open.",
+        caption: "Device / node view: inspect an individual machine, its presence evidence, layer membership, services, ports, and connection list.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/epyk-universe/04-connection-path.png",
+        alt: "Private network connection map and details for a synthetic link from Edge Controller to Production Station.",
+        caption: "Connection / path view: inspect directional endpoints, destination port, connection evidence, open sockets, timestamps, and aggregate traffic between the two machines.",
+        width: 1920,
+        height: 1080
+      },
+      {
+        src: "/images/portfolio/epyk-universe/05-top-view.png",
+        alt: "Top-down view of all three Epyk Universe layers showing fictional nodes and connections.",
+        caption: "Top view: look straight down through the public internet, Epyk, and private network layers to compare connection topology.",
         width: 1920,
         height: 1080
       }
