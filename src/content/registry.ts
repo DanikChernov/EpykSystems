@@ -202,7 +202,7 @@ export const portfolioEntryOrder = [
   "epyk-registry",
   "job-material-control",
   "lot-level-material-traceability",
-  "sentinel-vision",
+  "epyk-universe",
   "read-only-cnc-monitoring-platform"
 ] as const;
 
@@ -539,7 +539,7 @@ export const entities: Entity[] = [
   {
     id: "perception",
     displayName: "Epyk Perception",
-    aliases: ["Sentinel Vision", "Epyk-3"],
+    aliases: ["Epyk-3"],
     maturity: "active-development",
     engageable: true,
     summary:
@@ -602,91 +602,7 @@ export const entities: Entity[] = [
       ],
       scenario:
         "Illustrative scenario: a team needs to confirm whether material reached a staging area without turning cameras into general surveillance. Epyk would define the legitimate event, camera zones, retention boundary, review workflow, and human decision point first."
-    },
-    portfolio: {
-      slug: "sentinel-vision",
-      title: "Sentinel Vision / Epyk Perception",
-      grouping: "Client Work and Operationally Informed Systems",
-      provenance: "research program",
-      problem:
-        "Operational object and asset perception needs local inference, clear scheduling, and instrumentation before it can be tied responsibly to workflow evidence.",
-      constraints:
-        "Local processing, selectable model backends, per-module scheduling, privacy boundaries, consent-gated person re-identification, and failure handling around an active development pipeline.",
-      approach:
-        "Build object and asset perception first, keep person re-identification scoped per engagement, and expose the cost of each pipeline stage so model choices can be made deliberately.",
-      built:
-        "Detection, segmentation, mask refinement, tracking, face re-identification, object embeddings, pose, depth, and scene context as independently schedulable modules with per-module frame intervals; selectable LiteRT and ONNX backends with GPU delegate, configurable thread count, and model-reported input-size validation that rejects unsupported sizes before switching; identity fusion blending embedding similarity with motion, box consistency, and time gap; a persistence layer recovering identity after short exits; per-stage latency instrumentation from acquire through overlay; an on-device learning core storing label corrections, identity patterns, and exportable training crops.",
-      currentStatus:
-        "Active development. An uncaught exception can stop the pipeline, so the system is not presented as commercially finished.",
-      publicEvidence:
-        "Observed instrumentation from a development session: 42 learned identity patterns, 2571 stored embeddings, 364 identity recoveries at a 9.4% recovery rate, 97.8% mean embedding similarity, and a 536 KB local cache.",
-      futureRole:
-        "Feeds event awareness, evidence, and environmental understanding into local-first systems.",
-      tags: [
-        "Perception",
-        "Detection",
-        "Tracking",
-        "On-device instrumentation"
-      ]
-    },
-    screenshots: [
-      {
-        src: "/images/portfolio/sentinel-vision/01-settings-model-manager-intervals.jpg",
-        alt: "Sentinel Vision settings screen showing per-module frame intervals in research mode.",
-        caption:
-          "Per-module frame intervals keep expensive perception stages schedulable instead of always-on.",
-        width: 1920,
-        height: 1080
-      },
-      {
-        src: "/images/portfolio/sentinel-vision/02-settings-admin-security-pipeline-modules.jpg",
-        alt: "Sentinel Vision settings screen showing independently enabled pipeline modules.",
-        caption:
-          "Pipeline modules can be enabled independently so each deployment can match the allowed operational purpose.",
-        width: 1920,
-        height: 1080
-      },
-      {
-        src: "/images/portfolio/sentinel-vision/03-settings-learning-core.jpg",
-        alt: "Sentinel Vision settings screen showing the local learning core controls.",
-        caption:
-          "The local learning core stores corrections and training crops on device.",
-        width: 1920,
-        height: 1080
-      },
-      {
-        src: "/images/portfolio/sentinel-vision/04-settings-thresholds.jpg",
-        alt: "Sentinel Vision threshold settings for detection, persistence, coast, and re-identification.",
-        caption:
-          "Detection confidence, persistence, coast, and re-identification thresholds are explicit configuration, not hidden constants.",
-        width: 1920,
-        height: 1080
-      },
-      {
-        src: "/images/portfolio/sentinel-vision/05-settings-embedding-live-performance.jpg",
-        alt: "Sentinel Vision settings for embeddings, backend selection, GPU delegate, threads, and input size.",
-        caption:
-          "Embedding threshold, backend, GPU delegate, thread count, and model input size are visible before runtime changes.",
-        width: 1920,
-        height: 1080
-      },
-      {
-        src: "/images/portfolio/sentinel-vision/06-settings-model-backend-overlay.jpg",
-        alt: "Sentinel Vision backend selector and overlay settings.",
-        caption:
-          "Backend and overlay controls keep model selection and operator display behavior separate.",
-        width: 1920,
-        height: 1080
-      },
-      {
-        src: "/images/portfolio/sentinel-vision/07-live-performance-breakdown.jpg",
-        alt: "Sentinel Vision live performance breakdown with per-stage latency.",
-        caption:
-          "Performance Breakdown configuration: Research mode, 1088×1088, detection every frame, eight modules active.",
-        width: 1920,
-        height: 1080
-      }
-    ]
+    }
   },
   {
     id: "secure-industrial-modernization",
@@ -1293,6 +1209,46 @@ export const entities: Entity[] = [
         "Supports inventory/material-control engagements where contractual traceability matters.",
       tags: ["Lot segregation", "Disposition", "Lineage", "Snapshots"]
     }
+  },
+  {
+    id: "epyk-universe",
+    displayName: "Epyk Universe",
+    aliases: ["Epyk Atlas"],
+    maturity: "active-development",
+    engageable: false,
+    summary:
+      "A real-time, read-only infrastructure observability interface that maps devices, containers, services, ports, and directional network connections in three dimensions.",
+    solutions: ["edge-infrastructure", "secure-industrial-modernization"],
+    portfolio: {
+      slug: "epyk-universe",
+      grouping: "Client Work and Operationally Informed Systems",
+      provenance: "internal reusable platform",
+      problem:
+        "Complex infrastructure can be difficult to diagnose when services, connectivity, network boundaries, and connection events are scattered across independent monitoring surfaces.",
+      constraints:
+        "Owner-controlled deployment, explicitly scoped observers, read-only telemetry, authenticated feed access, and separation of observed, configured, and inferred evidence. Live infrastructure details remain private.",
+      approach:
+        "Represent machines and containers as galaxies, services as planets, ports as moons, and directional paths across Epyk, private network, and public-facing layers. Pair the 3D map with a two-dimensional Mission Control interface.",
+      built:
+        "An interactive Three.js visualization with device and service inspection, directional connections, visibility filters, live and historical connection context, presence states, and connection-attempt outcomes. Epyk Atlas collects authorized telemetry using scoped observers, while Mission Control provides a complementary operational view.",
+      currentStatus:
+        "Active development; an internal operational prototype. The live Universe and Mission Control interfaces passed a browser smoke test against the private local deployment. The extracted release includes a separate synthetic-data demonstration; live installation remains deployment-specific.",
+      publicEvidence:
+        "A verified screenshot from the actual Universe interface using explicitly synthetic demonstration telemetry. Private source and live infrastructure are not publicly exposed; demonstrations and repository access can be requested.",
+      futureRole:
+        "Provides a visual infrastructure observability and diagnosis layer for Epyk Edge and operational modernization engagements.",
+      tags: ["3D observability", "Epyk Atlas", "Network topology", "Read-only telemetry"]
+    },
+    screenshots: [
+      {
+        src: "/images/portfolio/epyk-universe/01-overview.png",
+        alt: "Epyk Universe three-dimensional interface showing an illustrative synthetic network topology.",
+        caption:
+          "Universe v2: actual rendered interface with fictional devices and synthetic telemetry, not a live customer or private network.",
+        width: 1920,
+        height: 1080
+      }
+    ]
   },
   {
     id: "read-only-cnc-monitoring-platform",

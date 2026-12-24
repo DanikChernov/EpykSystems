@@ -412,6 +412,7 @@ const entityIcons: Record<string, LucideIcon> = {
   "epyk-registry": Factory,
   "job-material-control": Warehouse,
   "lot-level-material-traceability": Boxes,
+  "epyk-universe": Activity,
   "read-only-cnc-monitoring-platform": Gauge,
   "epyk-1": Layers3,
   "epyk-2": SlidersHorizontal,
