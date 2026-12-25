@@ -86,10 +86,47 @@ export default function EcosystemFuturePage() {
           </Link>
         </div>
         <p className="mt-5 text-sm text-[#A7B0BE]">
-          A long-term commitment and direction, not a claim that these programs
-          are operating today.
+          This is our long-term vision. The community programs and facility
+          are planned for the future, with no fixed opening date or funding
+          commitment.
         </p>
       </PageHero>
+
+      <Section className="border-y border-white/10 bg-[#080A0D]/56">
+        <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-start">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#F3C743]">
+              A note from the founder
+            </p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[#F4F7FA] sm:text-4xl">
+              Why I&apos;m building this.
+            </h2>
+          </div>
+          <div className="border-l-2 border-[#F3C743]/55 pl-6 sm:pl-8">
+            <div className="space-y-5 text-base leading-7 text-[#DDE3EA] sm:text-lg sm:leading-8">
+              <p>
+                I grew up with limited access to technology and educational
+                opportunities. Specialized schools and programs were never an
+                option for me. My first piece of tech was a 2008 ASUS ROG
+                laptop, and I had to bring it back to life myself before I
+                could use it.
+              </p>
+              <p>
+                That&apos;s why Epyk&apos;s tagline is The Edge of Freedom.
+                Money is part of the process, not the goal. The goal is
+                freedom, and that includes the freedom to learn a skill even
+                if you can&apos;t afford the tools to start.
+              </p>
+              <p className="font-semibold text-[#F4F7FA]">
+                I want to give people the chance I didn&apos;t have.
+              </p>
+            </div>
+            <p className="mt-6 text-sm font-semibold text-[#F3C743]">
+              Daniel Chernov, Founder
+            </p>
+          </div>
+        </div>
+      </Section>
 
       <Section
         eyebrow="Purpose"
@@ -154,6 +191,32 @@ export default function EcosystemFuturePage() {
             </article>
           ))}
         </div>
+        <article className="mt-5 grid gap-5 border border-[#1D6FFF]/25 bg-[#1D6FFF]/[0.045] p-6 sm:p-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
+          <div>
+            <h3 className="text-2xl font-semibold tracking-tight text-[#F4F7FA]">
+              Open doors, if you want them.
+            </h3>
+            <p className="mt-3 text-base leading-7 text-[#A7B0BE]">
+              A path from curiosity to real opportunity.
+            </p>
+          </div>
+          <div className="space-y-4 text-base leading-7 text-[#DDE3EA]">
+            <p>
+              For those who discover a passion for technology, Epyk hopes to
+              offer pathways beyond the workshop: mentorship, potential
+              employment, and introductions to trusted industry partners.
+              When someone&apos;s work stands out, we may ask whether they
+              would be interested in exploring those opportunities.
+            </p>
+            <p>
+              Participation and referrals are always voluntary. We would
+              ask for permission before making any introduction, involve a
+              parent or guardian first for anyone under 18, and disclose
+              any referral compensation. None of this is a condition of
+              access to the workshop or community.
+            </p>
+          </div>
+        </article>
       </Section>
 
       <Section>
@@ -194,7 +257,7 @@ export default function EcosystemFuturePage() {
         className="border-y border-white/10 bg-[#080A0D]/56"
         eyebrow="How we get there"
         title="Grow with responsibility, then give back with purpose."
-        intro="The community mission is meant to expand with the company's ability to support it. There is no promised opening date or fixed funding commitment at this stage."
+        intro="A strong commercial foundation allows the community mission to grow at a pace the company can sustain."
       >
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {growthStages.map((stage) => (
@@ -230,17 +293,25 @@ export default function EcosystemFuturePage() {
       <Section className="border-t border-white/10 bg-[#080A0D]/56">
         <div className="max-w-3xl">
           <h2 className="text-3xl font-semibold tracking-tight text-[#F4F7FA] sm:text-4xl">
-            Build something that benefits more than ourselves.
+            Success means opening doors for someone else.
           </h2>
           <p className="mt-5 text-base leading-7 text-[#A7B0BE] sm:text-lg">
-            Today, Epyk is focused on delivering practical solutions and
-            building a strong foundation. We welcome conversations with
-            organizations that share a commitment to education, opportunity,
-            and community service as we work toward that future.
+            I&apos;m building Epyk Systems on the belief that success is worth
+            more when it creates opportunities for others. We may not be
+            there yet, but everything we build today is intended to bring us
+            closer to that future.
+          </p>
+          <p className="mt-4 text-base leading-7 text-[#A7B0BE] sm:text-lg">
+            If this vision resonates with you, I&apos;d love to hear your
+            story, your ideas, or how we might work together to open more
+            doors.
+          </p>
+          <p className="mt-5 text-sm font-semibold text-[#F3C743]">
+            — Daniel
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/contact" className={secondaryLink}>
-              Connect with Epyk
+              Let&apos;s Talk
             </Link>
             <Link href="/ecosystem" className={secondaryLink}>
               Explore Today&apos;s Ecosystem
