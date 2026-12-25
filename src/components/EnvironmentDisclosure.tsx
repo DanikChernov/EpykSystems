@@ -45,8 +45,7 @@ export function EnvironmentDisclosure({
               The long-term Epyk Environment is planned as headquarters,
               engineering laboratory, employee workspace, customer experience,
               public environment, community space, hospitality venue, and the
-              first complete physical integration of the ecosystem. It is not
-              presented as open today.
+              first complete physical integration of the ecosystem.
             </p>
           </div>
 
@@ -58,7 +57,7 @@ export function EnvironmentDisclosure({
             onClick={toggleDisclosure}
             className="epyk-button epyk-button-secondary inline-flex min-h-11 shrink-0 items-center justify-center border px-4 py-2 text-sm font-semibold text-[#DDE3EA] transition hover:border-[#F3C743]/35 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3C743]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030405] motion-reduce:transition-none"
           >
-            Long-term environment
+            Explore the Environment Concept
             <ChevronDown
               aria-hidden
               size={17}
@@ -94,7 +93,7 @@ export function EnvironmentDisclosure({
                     Optional technology
                   </p>
                   <h3 className="mt-4 text-2xl font-semibold tracking-tight text-[#F4F7FA]">
-                    The environment is ready. The choice is yours.
+                    Technology should empower, never be required.
                   </h3>
                   <ul className="mt-6 grid gap-3">
                     {optionalTechnologyPrinciples.map((item) => (
