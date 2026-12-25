@@ -71,7 +71,7 @@ export default function EcosystemFuturePage() {
     <>
       <PageHero
         eyebrow="The Future of Epyk"
-        title="Build a sustainable business. Open doors for others."
+        title="Success means opening doors for someone else."
         description="Epyk Systems is being built to do more than create technology. The long-term goal is to become a self-sustaining, community-minded business that uses its resources and abilities to serve God, give back to the community, and create opportunities for people who might otherwise never have them."
       >
         <div className="flex flex-wrap items-center gap-3">
@@ -293,7 +293,7 @@ export default function EcosystemFuturePage() {
       <Section className="border-t border-white/10 bg-[#080A0D]/56">
         <div className="max-w-3xl">
           <h2 className="text-3xl font-semibold tracking-tight text-[#F4F7FA] sm:text-4xl">
-            Success means opening doors for someone else.
+            Let&apos;s open more doors.
           </h2>
           <p className="mt-5 text-base leading-7 text-[#A7B0BE] sm:text-lg">
             I&apos;m building Epyk Systems on the belief that success is worth
